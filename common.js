@@ -32,19 +32,24 @@ function tick() {
 }
 tick()
 setInterval(tick, 1000)
+function beijingDate(ms) {
+  return new Date(ms + 8 * hour).toISOString().slice(0, 10)
+}
+function calendarLabel(date, withYear) {
+  const [year, month, day] = date.split('-')
+  return (withYear ? year + '年' : '') + Number(month) + '月' + Number(day) + '日'
+}
 function windowText(when, base = now()) {
   if (!when) return '已移除'
-  const start = when - 8 * hour,
-    end = when - hour
-  const day = (t) => Math.floor((t + 8 * hour) / (24 * hour))
-  const label = (t) => {
-    const d = day(t) - day(base)
-    return (['昨天', '今天', '明天', '后天'][d + 1] || d + ' 天后') + ' '
-  }
-  const time = (t) => clock(t).slice(0, 5)
-  return (
-    label(start) + time(start) + ' – ' + (day(start) === day(end) ? '' : label(end)) + time(end)
-  )
+  const start = when - 8 * hour
+  const end = when - hour
+  const first = beijingDate(start)
+  const last = beijingDate(end)
+  const year = beijingDate(base).slice(0, 4)
+  const showYear = first.slice(0, 4) !== year || last.slice(0, 4) !== year
+  const left = calendarLabel(first, showYear) + ' ' + clock(start).slice(0, 5)
+  const right = (first === last ? '' : calendarLabel(last, showYear) + ' ') + clock(end).slice(0, 5)
+  return left + ' – ' + right
 }
 const title = (c) => '第 ' + c.number + ' 棵' + (c.grower ? ' · ' + c.grower : '')
 const info = (c) => [c.region, c.team].filter(Boolean).join(' · ')
@@ -79,11 +84,11 @@ function apply(data) {
   rows = data.items
 }
 const opensText = (c) => (!c.active ? '已截止' : c.open ? '已开放' : '未开放')
-function opensTime(c) {
+function opensTime(c, base = now()) {
   if (c.open || !c.opens || !c.active) return ''
-  const delta =
-    Math.floor((c.opens + 8 * hour) / (24 * hour)) - Math.floor((now() + 8 * hour) / (24 * hour))
-  return (['今天', '明天', '后天'][delta] || delta + ' 天后') + ' ' + clock(c.opens) + ' 开放'
+  const day = beijingDate(c.opens)
+  const showYear = day.slice(0, 4) !== beijingDate(base).slice(0, 4)
+  return calendarLabel(day, showYear) + ' ' + clock(c.opens) + ' 开放'
 }
 
 const priceValue = (s) => {

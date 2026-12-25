@@ -274,7 +274,31 @@ const testWindow = vm.runInNewContext(fs.readFileSync('common.js', 'utf8') + ';w
 })
 assert.equal(
   testWindow(Date.parse('2027-01-01T04:12:00+08:00'), Date.parse('2026-12-31T10:00:00+08:00')),
-  '今天 20:12 – 明天 03:12'
+  '2026年12月31日 20:12 – 2027年1月1日 03:12'
+)
+const dateBase = Date.parse('2026-12-25T10:00:00+08:00')
+assert.equal(
+  testWindow(Date.parse('2026-12-27T12:51:00+08:00'), dateBase),
+  '12月27日 04:51 – 11:51'
+)
+assert.equal(
+  testWindow(Date.parse('2026-12-27T02:00:00+08:00'), dateBase),
+  '12月26日 18:00 – 12月27日 01:00'
+)
+const testOpens = vm.runInNewContext(fs.readFileSync('common.js', 'utf8') + ';opensTime', {
+  setInterval() {},
+  document: {
+    getElementById() {
+      return {}
+    },
+  },
+})
+assert.equal(
+  testOpens(
+    { active: true, open: false, opens: Date.parse('2026-12-30T10:21:34+08:00') },
+    dateBase
+  ),
+  '12月30日 10:21:34 开放'
 )
 const ui = vm.runInNewContext(fs.readFileSync('common.js', 'utf8') + ';({statusText,estimate})', {
   setInterval() {},
