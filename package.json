@@ -1,0 +1,14 @@
+{
+  "name": "eat-register",
+  "private": true,
+  "type": "module",
+  "description": "按收菜时间开放登记、分配份数、排队递补和汇总金额的 Cloudflare Worker",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node preview.mjs",
+    "test": "node test.mjs"
+  }
+}

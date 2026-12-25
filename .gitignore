@@ -1,0 +1,29 @@
+# Local configuration and credentials
+private/
+.wrangler/
+.dev.vars*
+.env*
+wrangler*.toml
+wrangler*.json*
+!wrangler.toml.example
+*.pem
+*.key
+*.p12
+*.txt
+
+# Local data and exports
+*.sql
+!schema.sql
+*.sqlite*
+*.db*
+*.xlsx
+*.csv
+*.log
+*.zip
+
+# Generated code and editor files
+worker.mjs
+node_modules/
+.DS_Store
+.vscode/
+.idea/

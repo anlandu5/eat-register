@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf5e4">
+<title>吃菜登记簿</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='33' font-size='32'%3E%F0%9F%A5%97%3C/text%3E%3C/svg%3E">
+<style>/*style*/</style></head>
+<body>
+<main>
+<header><!--garden-->
+<div class="heading">
+<h1>吃菜登记簿</h1>
+<div id="clock">北京时间</div>
+</div></header>
+<nav><a hidden data-peer-link id="harvestLink"><svg viewBox="0 0 24 24"><path d="M3 17h18l-3 5H6L3 17ZM12 16v-6Q3 11 4 3q8 0 8 7 1-8 9-8 0 8-9 8"/></svg>去收菜登记簿 <span>→</span></a><!--return--></nav>
+<div class="layout" id="public">
+<section class="form-side">
+<div class="line formHeading"><h2><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0ZM7 22h10M5 9l4-7M9 9l6-7M14 9q0-4 4-4t4 4"/></svg>我要吃菜</h2>
+<button type="button" id="myOrders" aria-haspopup="dialog" aria-controls="mineDialog" hidden>我的登记 <span id="orderCount"></span></button></div>
+<dialog id="mineDialog" aria-labelledby="myTitle">
+<div class="line"><h2 id="myTitle">我的登记</h2><button id="closeMine" type="button" autofocus>关闭</button></div>
+<p class="queueHelp">已确认的份数会为你保留。排队中的份数有空位后按顺序递补。</p>
+<div id="owned"></div>
+<p class="linkHint" role="status" id="linkHint"></p>
+</dialog>
+<dialog id="picker" aria-labelledby="pickTitle"><div class="line"><h2 id="pickTitle">选一棵菜</h2><button id="closePicker" type="button" autofocus>关闭</button></div><p id="pickHelp"></p><div id="pickList"></div></dialog>
+<p class="error" role="status" id="personal"></p>
+<form id="order" autocomplete="off">
+<label for="nick">微信群昵称 <small>公开显示</small></label>
+<input id="nick" required maxlength="40" placeholder="填写你在群里的昵称">
+<label for="wechat">微信号 <small class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span id="wxHint">仅管理员可见</span></small></label>
+<input id="wechat" required maxlength="64" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="填写微信号">
+<p id="wxNotice" class="error" role="status" hidden></p>
+<div class="pair"><div><label for="choose">选一棵菜</label>
+<input type="hidden" id="crop"><button type="button" id="choose" aria-haspopup="dialog" aria-controls="picker"><span id="pickLabel">点此选菜</span><span class="arrow"></span></button></div>
+<div><label for="qty">吃菜数量（份）</label><div class="stepper">
+<button type="button" id="minus" aria-label="减少一份">−</button><input id="qty" type="number" min="1" max="9999" step="1" inputmode="numeric" value="1" required><button type="button" id="plus" aria-label="增加一份">+</button>
+</div></div></div>
+<div id="choice" role="status"></div>
+<div id="codeRow"><label for="code">填写码</label><input type="password" id="code" required maxlength="64" placeholder="与收菜登记簿相同" autocomplete="off"></div>
+<p class="error" id="problem" role="alert"></p>
+<button id="send" class="primary" disabled>提交登记</button><button id="stop" type="button" hidden>取消修改</button>
+</form>
+<div id="success" hidden><div class="done">✓</div><h3 tabindex="-1">登记成功</h3><div id="outcome"></div><button class="primary" id="more">再登记一份</button></div>
+</section>
+<section class="list-side">
+<div class="line"><h2>吃菜清单</h2><button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 6M20 4v7h-7"/></svg>刷新</button></div>
+<div id="overview"></div><div id="records"></div><p class="error" role="status" id="loading">正在同步清单…</p>
+</section>
+</div>
+<section id="admin">
+<form id="login" hidden><h2>吃菜管理后台</h2><p>使用收菜登记簿的管理员密码登录</p><label for="password">管理员密码</label><input required id="password" maxlength="128" type="password" autocomplete="current-password"><button class="primary">登录</button></form>
+<div id="manage" hidden>
+<div class="line"><h2>吃菜登记管理</h2><button id="leave">退出登录</button></div>
+<h3 class="subhead">份数、价格与开放时间</h3><p class="help">每棵默认 9 份，初始未开放。按每份人民币价格填写，留空隐藏，填 0 表示免费。修改后点保存。定时使用北京时间，设为 0 份后，所有申请都要排队。</p><div class="tools"><select aria-label="筛选菜品" id="filter"></select><button id="reload">刷新</button></div>
+<p id="adminCount"></p>
+<div id="limits"></div>
+<details id="history" hidden><summary id="historyLabel"></summary><div id="orders"></div></details>
+</div>
+<p class="error" id="adminError" role="alert"></p>
+</section>
+</main>
+<script>/*client*/</script></body></html>

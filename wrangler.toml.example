@@ -1,0 +1,21 @@
+name = "eat-register"
+main = "worker.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[build]
+command = "node build.mjs"
+
+# Optional link to the public harvest page. Leave blank to hide it.
+[vars]
+HARVEST_URL = ""
+
+# Create a separate database for meal registrations.
+[[d1_databases]]
+binding = "DB"
+database_name = "eat-register"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[services]]
+binding = "HARVEST"
+service = "harvest-register"
